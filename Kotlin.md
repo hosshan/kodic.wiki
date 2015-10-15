@@ -3,6 +3,6 @@
 - [Document PDF](https://kotlinlang.org/docs/kotlin-docs.pdf)
 - [Source Code](https://github.com/JetBrains/kotlin)
 - Kotlin is new Hope
-    - [リンク1](https://realm.io/news/droidcon-michael-pardo-kotlin/)
-    - [リンク2](https://speakerdeck.com/pardom/kotlin-new-hope-in-a-java-6-wasteland)
+    - [SpeakerDec1](https://realm.io/news/droidcon-michael-pardo-kotlin/)
+    - [Presentation2](https://speakerdeck.com/pardom/kotlin-new-hope-in-a-java-6-wasteland)
 - [Jet Brains Workshop](https://github.com/JetBrains/workshop-jb)
