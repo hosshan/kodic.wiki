@@ -10,9 +10,9 @@
 
 ##4 Programming Practice
 
-## 5.Naming(命名）
+##5.Naming(命名）
 
-### Package Name(パッケージ名)
+###5.1 Package Name(パッケージ名)
 Package names are all lowercase, with consecutive words simply concatenated together.
 And child package dividing of role.
 
@@ -28,7 +28,7 @@ com.example.hogeFuga
 com.example.hoge_fuga
 ```
 
-### Class Name(クラス名)
+###5.2 Class Name(クラス名)
 Class names are written in UpperCamelCase. 
 
 Class names are typically nouns or noun phrases.
@@ -56,7 +56,7 @@ Move
 Is
 ```
 
-### Method Name(メソッド名)
+###5.3 Method Name(メソッド名)
 Method names are written in lowerCamelCase.
 
 Method names are typically verbs or verb phrases, but return boolean value method are typically "is" + parameter name.
@@ -73,7 +73,7 @@ clickButton
 carStop(not stating verb)
 ```
 
-### Companion-Object Constant field
+###5.4 Companion-Object Constant field
 Constant names use CONSTANT_CASE : all uppercase letters, with words separated by underscores. But what is a constant, exactly?
 
 Every constant is a "companion object constant val field", but not all static final fields are constants.
@@ -88,18 +88,18 @@ companion object {
 }
 ```
 
-### Companion-Object var field
+###5.5 Companion-Object var field
 Non­constant field names (static or otherwise) are written in lowerCamelCase.
 
-### Parameter names
+###5.6 Parameter names
 Parameter names are written in lowerCamelCase.
 One­character parameter names should be avoided.
 
-### Local variable names
+###5.7 Local variable names
 Local variable names are written in lowerCamelCase, and can be abbreviated more liberally than other types of names.
 However, one­character names should be avoided, except for temporary and looping variables.
 
-### Type variable names
+###5.8 Type variable names
 Each type variable is named in one of two styles:
 - A single capital letter, optionally followed by a single numeral (such as E , T , X , T2 )
 - A name in the form used for classes, followed by the capital letter T.
