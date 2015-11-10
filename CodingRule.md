@@ -1,5 +1,6 @@
 ##1 Introduction
-  This is Kotlin lang coding styles. And some Android coding style in kotlin.
+  This is Kotlin lang coding styles. And some Android coding style in Kotlin.
+
 ###1.1 Difinction
   Kotlin Version: 1.0.0beta1103
 
