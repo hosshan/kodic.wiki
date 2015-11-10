@@ -40,7 +40,7 @@ Activity classes are name starting the name of the class, and ending Activity.
 And if "open" sublass are name starting adjective phrases, not "open" subclass are name starting noun phrases.
 
 - UpperCamelCase
-- nouns(名詞的に)
+- nouns
 
 ```example
 // Good
