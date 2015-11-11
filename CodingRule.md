@@ -1,7 +1,10 @@
 ##1 Introduction
   This is Kotlin lang coding styles. And some Android coding style in Kotlin.
 
-###1.1 Difinction
+###1.1 Policy
+Kotlinのすっきり書ける良さと、Javaの型など抑えるべきところは抑えた、カジュアルな書き方を目指す。
+
+###1.2 Difinction
   Kotlin Version: 1.0.0beta1103
 
 ##2 Formatting
