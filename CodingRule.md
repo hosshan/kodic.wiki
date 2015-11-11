@@ -110,6 +110,84 @@ RequestT
 FooBarT
 ```
 
+##6 Programming Practices
+
+###6.1 annotation and symbol
+When write annotation and symbol your function, non annotation symbol written single line, some annotation written multiline.
+Please write third party annotations multiline sepalating.
+
+```example
+// Good
+@Test    // library 2
+@Example // library 1
+override private fun actionExample() {
+	...
+}
+
+// Good
+@Someone @Anyone    // library 1 library 1
+override private fun actionExample() {
+	...
+}
+
+// Bad
+@Example @Test    // library 1 // library 2
+override 
+private fun actionExample() {
+	...
+}
+```
+
+###6.2 override always used
+A function is marked with the override whenever it is legal.  This includes a class function overriding a superclass function, a class function implementing an interface function, and an interface function respecifying a superinterface function
+
+###6.3 single line return value function
+値を返す、一行で書けるような関数の場合、{}を用いずに=を用いて記述する。
+また、この時には返り値の型を指定しないようにする。
+
+If single line return value function, using "=".
+
+```example
+// Good
+fun add(a: Int, b: Int) = a + b
+
+// Bad
+fun add(a: Int, b:Int): Int {
+	return a+b
+}
+```
+
+###6.4 when-case return value
+whenで、caseによって値を返す場合、{}を用いずに=を用いて記述する。
+
+```example
+// Good
+val name: String = when(animal) {
+	case Cat -> "cat"
+	case Dog -> "dog"
+	else -> null
+}
+
+// Bad
+val name: String = when(animal) {
+	case Cat -> {
+		"cat"
+	}
+	case Dog -> {
+		"dog"
+	}
+	else -> {
+		null
+	}
+}
+```
+
+###6.5 it always used
+引数においてitを使用できる際は、必ずitを使用するようにする。
+
+###6.6 nonnull members always used Delegates.notNull
+Nullが入ることのない値は、絶対にOptional型にせず。Delegates.notNull()を使用して、必ず型を守る形にする。
+
 ##Reference
 
 - [Google Java Style](https://google.github.io/styleguide/javaguide.html)
