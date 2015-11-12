@@ -5,7 +5,7 @@ This is Kotlin lang coding styles. And some Android coding style in Kotlin.
 ###1.1 Policy(方針)
 方針として、Kotlinのすっきりした書きやすさと、型を意識した見やすさを意識した、カジュアルな書き方を目指すような規約を作成したいと思っています。
 
-###1.2 Difinction
+###1.2 Difinction(定義)
 Kotlin Version: 1.0.0beta1103 (latest version)
 
 ##2.Naming(命名）
@@ -69,7 +69,7 @@ clickButton
 carStop(not stating verb)
 ```
 
-###2.4 Companion-Object Constant field
+###2.4 Companion-Object Constant field(companion objectスコープ内のconstantな変数について)
 定数名には、 **CONSTANT_CASE** (すべて大文字で記述し、単語の区切れ目にアンダーバー'_'を使用したケース)を使用します。
 Constant names use CONSTANT_CASE : all uppercase letters, with words separated by underscores. 
 
@@ -87,21 +87,21 @@ companion object {
 }
 ```
 
-###2.5 Companion-Object var field
+###2.5 Companion-Object var field(companion objectスコープ内のvar変数について)
 クラスのcomapanion objectスコープ内に記述したvar変数は、すべて **lowerCamelCase** を使用します。
 Non­constant field names (static or otherwise) are written in lowerCamelCase.
 
-###2.6 Parameter names
+###2.6 Parameter names(引数について)
 引数は、 **lowerCamelCase** で書き、一文字の名前は用いないようにします。
 Parameter names are written in lowerCamelCase. One­character parameter names should be avoided.
 
-###2.7 Local variable names
+###2.7 Local variable names(ローカルな変数について)
 ローカル変数は、 **lowerCamelCase** で書き、長い名前については柔軟に要約します。
 Local variable names are written in lowerCamelCase, and can be abbreviated more liberally than other types of names.
 ただし、ループ分の中などでの一時的な値を除いて、一文字の名前は避け避けるようにします。
 However, one­character names should be avoided, except for temporary and looping variables.
 
-###2.8 Type variable names
+###2.8 Type variable names(タイプ変数について)
 型変数の名前には、 1文字か2文字のスタイルを使用します。
 Each type variable is named in one of two styles:
 
@@ -157,7 +157,7 @@ fun add(a: Int, b:Int): Int {
 }
 ```
 
-###3.4 when-case return value
+###3.4 when-case return value(whenの値を返すだけのcaseの書き方)
 whenで、caseによって値を返す場合、{}を用いずに=を用いて記述する。
 
 ```example
@@ -182,7 +182,7 @@ val name: String = when(animal) {
 }
 ```
 
-###3.5 always used smart cast
+###3.5 always used smart cast(スマートキャストの使用)
 [スマートキャスト](https://kotlinlang.org/docs/reference/typecasts.html)を使用できる時は常に使用し、無駄なキャストを行わない。
 
 ```example
@@ -199,7 +199,7 @@ if(cat is String) {
 }
 ```
 
-###3.6 always used smart (null / nonnull) cast
+###3.6 always used smart (null / nonnull) cast(スマートなNullキャストの使用)
 スマートオプショナルを使用できる時は常に使用し、オプショナル型において無駄な変換を行わない。
 
 ```example
@@ -220,7 +220,7 @@ cat ?: return
 println(cat!!)
 ```
 
-###3.7 it always used
+###3.7 it always used(代替変数の使用)
 特定のスコープ内において変数としてitを使用できる際は、必ずitを使用するようにする。
 
 ```example
@@ -237,9 +237,13 @@ cat?.let {
 }
 ```
 
-###3.8 nonnull members always used Delegates.notNull
+###3.8 nonnull members always used Delegates.notNull(nonnullな変数の宣言)
 Nullが入ることのない値は、絶対にOptional型にせず。Delegates.notNull()を使用して、必ず型を守る形にする。
 
+
+###3.9 use SAM(Single Abstract Method) transform(SAM変換の使用)
+SAM変換は、抽象的なメソッドの使用を簡単に行える便利な機能のため、基本的には使用します。
+しかし、継承する必要のあるメソッドが多く存在する際はどのメソッドがどれかわからないため、複数のメソッドが存在する場合は引数の明示を行う。
 
 ##Reference
 
