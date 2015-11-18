@@ -109,11 +109,12 @@ Each type variable is named in one of two styles:
 - A name in the form used for classes, followed by the capital letter T.
 
 ##3 Programming Practices(プログラミング記法)
+Kotlinでコーディングをするときの細かい記法について
 
-###3.1 annotation and symbol(アノテーションやシンボル)
-メソッドにアノテーションやシンボルをつける際、言語もともとのシンボルやアノテーションはメソッド名と同一の行に書き、サードパーティーのライブラリのアノテーションはライブラリごとに行を分けて記述します。
-When write annotation and symbol your function, non annotation symbol written single line, some annotation written multiline.Please write third party annotations multiline sepalating.
-また、シンボルやアノテーションを列挙する順番については、プロジェクトで統一する。
+###3.1 annotation and modifier(アノテーションや修飾子)
+メソッドにアノテーションや修飾子をつける際、言語もともとのアノテーションや修飾子はメソッド名と同一の行に書き、サードパーティーのライブラリのアノテーションはライブラリごとに行を分けて記述します。
+When write annotation and modifier your function, non annotation modifier written single line, some annotation written multiline.Please write third party annotations multiline sepalating.
+また、アノテーションや修飾子を列挙する順番については、プロジェクトで統一するようにします。
 
 ```example
 // Good
@@ -137,19 +138,13 @@ private fun actionExample() {
 }
 ```
 
-###3.2 override always used(オーバーライド修飾子を常に使用する)
-オーバーライドしたメソッドを仕様する際は、常に **override** シンボルをつけるようにする。
-A function is marked with the override whenever it is legal.  This includes a class function overriding a superclass function, a class function implementing an interface function, and an interface function respecifying a superinterface function
-
-###3.3 single line return value function
-値を返す、一行で書けるような関数の場合、{}を用いずに=を用いて記述する。
-また、この時には返り値の型を指定しないようにする。
-
+###3.2 single line return value function
+値を返す、一行で書けるような関数の場合{}を用いずに=を用いて記述する。また、この際戻り型の値は省略することが可能だが、nullを取るかどうかを明示するため、省略しないようにする。
 If single line return value function, using "=".
 
 ```example
 // Good
-fun add(a: Int, b: Int) = a + b
+fun add(a: Int, b: Int): Int = a + b
 
 // Bad
 fun add(a: Int, b:Int): Int {
@@ -157,23 +152,23 @@ fun add(a: Int, b:Int): Int {
 }
 ```
 
-###3.4 when-case return value(whenの値を返すだけのcaseの書き方)
-whenで、caseによって値を返す場合、{}を用いずに=を用いて記述する。
+###3.3 when return value(whenの値を返すだけの場合の書き方)
+whenを用いて値を返す場合、{}を用いずに=を用いて記述する。
 
 ```example
 // Good
 val name: String = when(animal) {
-	case Cat -> "cat"
-	case Dog -> "dog"
+	Cat -> "cat"
+	Dog -> "dog"
 	else -> null
 }
 
 // Bad
 val name: String = when(animal) {
-	case Cat -> {
+	Cat -> {
 		"cat"
 	}
-	case Dog -> {
+	Dog -> {
 		"dog"
 	}
 	else -> {
@@ -182,8 +177,9 @@ val name: String = when(animal) {
 }
 ```
 
-###3.5 always used smart cast(スマートキャストの使用)
+###3.4 always used smart cast(スマートキャストの使用)
 [スマートキャスト](https://kotlinlang.org/docs/reference/typecasts.html)を使用できる時は常に使用し、無駄なキャストを行わない。
+※これらが使用できる場合には、警告がでる
 
 ```example
 // Good
@@ -199,7 +195,7 @@ if(cat is String) {
 }
 ```
 
-###3.6 always used smart (null / nonnull) cast(スマートなNullキャストの使用)
+###3.5 always used smart (null / nonnull) cast(スマートなNullキャストの使用)
 スマートオプショナルを使用できる時は常に使用し、オプショナル型において無駄な変換を行わない。
 
 ```example
@@ -220,8 +216,8 @@ cat ?: return
 println(cat!!)
 ```
 
-###3.7 it always used(代替変数の使用)
-特定のスコープ内において変数としてitを使用できる際は、必ずitを使用するようにする。
+###3.6 it always used(代替変数の使用)
+特定のスコープ内において変数としてitを使用できる際は、itを使用するようにする。ただし、itが入れ子になり、途中から変数の参照が難しくなるような場合には、変数名を定義して使用することとする。
 
 ```example
 // Good
@@ -237,13 +233,17 @@ cat?.let {
 }
 ```
 
-###3.8 nonnull members always used Delegates.notNull(nonnullな変数の宣言)
-Nullが入ることのない値は、絶対にOptional型にせず。Delegates.notNull()を使用して、必ず型を守る形にする。
+###3.7 nonnull members declaration nonnull(nonnullな変数の宣言)
+Nullが入る可能性のない、またはnullが不正な値である場合はnullableな型にせず。Delegates.notNull()などを使用して、nonnullな型を守る形にする。
 
-
-###3.9 use SAM(Single Abstract Method) transform(SAM変換の使用)
+###3.8 use SAM(Single Abstract Method) transform(SAM変換の使用)
 SAM変換は、抽象的なメソッドの使用を簡単に行える便利な機能のため、基本的には使用します。
 しかし、継承する必要のあるメソッドが多く存在する際はどのメソッドがどれかわからないため、複数のメソッドが存在する場合は引数の明示を行う。
+
+###3.9 using java field accesser
+Javaのフィールドにアクセスする際、Kotlinでは、型によってgetとsetを省く形で記述することができるため、できるかぎり使用します。また、Javaのリストの値取得に関してもgetではなく、フィールド名[インデックス値]で取得するようにする。
+※これらが使用できる場合には、警告がでる
+
 
 ##Reference
 
